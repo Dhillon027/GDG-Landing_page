@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* GDG on Campus brand tokens, dark theme (Google core colors on near-black) */
+@theme {
+  --color-google-blue: #4285f4;
+  --color-google-red: #ea4335;
+  --color-google-yellow: #fbbc04;
+  --color-google-green: #34a853;
+
+  /* Translucent brand tints for dark surfaces */
+  --color-blue-tint: rgb(66 133 244 / 0.14);
+  --color-red-tint: rgb(234 67 53 / 0.14);
+  --color-yellow-tint: rgb(251 188 4 / 0.14);
+  --color-green-tint: rgb(52 168 83 / 0.14);
+
+  --color-bg: #07080c;
+  --color-surface: #0d0f15;
+  --color-card: #12151d;
+  --color-ink: #f1f3f4;
+  --color-ink-soft: #9aa0a6;
+  --color-line: rgb(255 255 255 / 0.09);
+
+  --font-sans: var(--font-google-sans), "Google Sans", "Product Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-float-slow: float 20s ease-in-out infinite reverse;
+  --animate-shine: shine 6s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-bg text-ink font-sans antialiased;
+}
+
+::selection { background: rgb(66 133 244 / 0.4); }
+
+/* Faint dotted grid used behind sections */
+.bg-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Brand gradient text with a slow shimmer */
+.text-brand-gradient {
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853, #4285f4);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+
+/* Card that lights up with a brand-colored border on hover */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--glow, #4285f4), transparent 45%, transparent 60%, var(--glow, #4285f4));
+  opacity: 0.25;
+  transition: opacity 0.3s;
+}
+.glow-card:hover::before { opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* FAQ accordion marker */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }

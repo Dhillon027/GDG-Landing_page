@@ -1,0 +1,80 @@
+import { getSite } from "@/lib/content";
+import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { LogoMark } from "@/components/ui/Logo";
+
+const statColors = ["text-google-blue", "text-google-red", "text-google-yellow", "text-google-green"];
+
+/** Technologies GDG chapters work with; shown as a scrolling ribbon. */
+const topics = ["Android", "Web", "Cloud", "AI / ML", "Gemini", "Flutter", "Firebase", "Kotlin", "TensorFlow", "Go", "Chrome", "Open Source"];
+
+export async function Hero() {
+  const { hero, university } = await getSite();
+
+  return (
+    <section id="top" className="relative overflow-hidden border-b border-line">
+      {/* Glowing brand blobs + dotted grid */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+        <div className="animate-float absolute -left-32 top-10 size-[28rem] rounded-full bg-google-blue/30 blur-[120px]" />
+        <div className="animate-float-slow absolute -right-24 top-0 size-[24rem] rounded-full bg-google-red/25 blur-[120px]" />
+        <div className="animate-float-slow absolute bottom-0 left-1/4 size-[22rem] rounded-full bg-google-green/20 blur-[120px]" />
+        <div className="animate-float absolute bottom-10 right-1/4 size-[18rem] rounded-full bg-google-yellow/20 blur-[120px]" />
+      </div>
+
+      <Container className="relative flex flex-col items-center py-20 text-center sm:py-28 lg:py-36">
+        <div className="relative mb-10">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 rounded-[2rem] bg-gradient-to-br from-google-blue via-google-red to-google-green opacity-60 blur-2xl" />
+          <div className="rounded-[2rem] bg-card/80 p-6 ring-1 ring-white/15 backdrop-blur">
+            <LogoMark className="h-14 w-auto sm:h-16" />
+          </div>
+        </div>
+
+        <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-1.5 text-sm text-ink-soft ring-1 ring-white/10 backdrop-blur">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-google-green opacity-70" />
+            <span className="relative inline-flex size-2 rounded-full bg-google-green" />
+          </span>
+          {hero.eyebrow}
+          {university && <> · {university}</>}
+        </p>
+
+        <h1 className="max-w-4xl text-5xl font-medium leading-[1.02] tracking-tight text-balance sm:text-7xl lg:text-8xl">
+          {hero.title} <span className="text-brand-gradient">{hero.highlight}</span>
+        </h1>
+
+        {hero.subtitle && <p className="mt-7 max-w-2xl text-lg text-ink-soft sm:text-xl">{hero.subtitle}</p>}
+
+        <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
+          <Button href={hero.secondaryCta.href} variant="secondary">
+            {hero.secondaryCta.label}
+          </Button>
+        </div>
+
+        {hero.stats.length > 0 && (
+          <dl className="mt-16 grid w-full max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-line sm:grid-cols-4">
+            {hero.stats.map((s, i) => (
+              <div key={s.label} className="bg-card/90 px-6 py-6 backdrop-blur">
+                <dd className={`text-4xl font-medium ${statColors[i % statColors.length]}`}>{s.value}</dd>
+                <dt className="mt-1 text-sm text-ink-soft">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
+      </Container>
+
+      {/* Topic ribbon */}
+      <div className="relative border-t border-line bg-bg/60 py-5 backdrop-blur [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-10 pr-10 motion-reduce:animate-none">
+          {[...topics, ...topics].map((t, i) => (
+            <span key={i} aria-hidden={i >= topics.length} className="flex items-center gap-10 whitespace-nowrap text-lg text-ink-soft">
+              {t}
+              <span className={`size-1.5 rounded-full ${["bg-google-blue", "bg-google-red", "bg-google-yellow", "bg-google-green"][i % 4]}`} />
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

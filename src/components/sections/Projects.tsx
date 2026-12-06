@@ -1,0 +1,70 @@
+import { FaGithub } from "react-icons/fa6";
+import { MdArrowOutward, MdOutlineCode } from "react-icons/md";
+import { getProjects } from "@/lib/content";
+import { Section } from "@/components/ui/Section";
+import { Tag } from "@/components/ui/Tag";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { brand } from "@/components/ui/colors";
+
+export async function Projects() {
+  const { title, subtitle, items } = await getProjects();
+
+  return (
+    <Section id="projects" eyebrow="Projects" title={title} description={subtitle || undefined} tone="raised">
+      {items.length === 0 ? (
+        <EmptyState
+          icon={<MdOutlineCode />}
+          title="Projects are in the works"
+          message="Our members are building. Shipped projects will show up here."
+          file="src/content/projects.json"
+          color="red"
+        />
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {items.map((p) => {
+            const c = brand[p.color];
+            return (
+              <article
+                key={p.id}
+                style={{ "--glow": c.hex } as React.CSSProperties}
+                className="glow-card flex flex-col overflow-hidden rounded-3xl bg-card transition-transform duration-300 hover:-translate-y-1"
+              >
+                {p.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.image} alt="" className="aspect-[16/7] w-full object-cover" loading="lazy" />
+                ) : (
+                  <div aria-hidden="true" className={`bg-grid relative flex aspect-[16/7] items-end overflow-hidden p-6 ${c.tint}`}>
+                    <div className={`absolute -right-10 -top-10 size-48 rounded-full blur-3xl opacity-50 ${c.bg}`} />
+                    <span className={`relative font-mono text-2xl font-medium ${c.text}`}>{`<${p.title.replace(/\s+/g, "")} />`}</span>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-xl font-medium">{p.title}</h3>
+                  <p className="mt-2 flex-1 text-ink-soft">{p.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {p.tags.map((t) => (
+                      <Tag key={t}>{t}</Tag>
+                    ))}
+                  </div>
+                  <div className="mt-5 flex gap-4 text-sm font-medium">
+                    {p.repoUrl && (
+                      <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink hover:text-google-blue">
+                        <FaGithub aria-hidden="true" /> Code<span className="sr-only"> for {p.title}</span>
+                      </a>
+                    )}
+                    {p.liveUrl && (
+                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 hover:underline ${c.text}`}>
+                        Live demo <MdArrowOutward aria-hidden="true" />
+                        <span className="sr-only"> of {p.title}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </Section>
+  );
+}

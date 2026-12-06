@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GDG on Campus: Chapter Landing Page
 
-## Getting Started
+A fast, responsive, mobile-first landing page for a Google Developer Groups on Campus chapter.
+Built with **Next.js (App Router) + TypeScript + Tailwind CSS v4**, exported as static files.
 
-First, run the development server:
+Sections: Hero, About / What We Do, Events (Upcoming & Past), Projects, Team, FAQ, Footer / Socials.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in ./out (host on GitHub Pages, Firebase, Netlify, Vercel)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content (no code changes needed)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site ships with empty content: every section shows a "coming soon" state until you fill it in.
+Sample files showing the exact format are in `content-examples/` (copy entries from there).
+While running `npm run dev`, each empty section also tells you which file to edit.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text lives in `src/content/*.json`:
 
-## Learn More
+| File | What it controls |
+|---|---|
+| `site.json` | Chapter name, college, nav, hero text and stats, socials, footer |
+| `about.json` | "What we do" intro and the four pillars |
+| `events.json` | All events. Upcoming vs past is decided by date automatically |
+| `projects.json` | Project cards (tags, repo link, live demo, optional image) |
+| `team.json` | Team groups and members (add `"photo": "/team/name.jpg"` and put the image in `public/team/`) |
+| `faq.json` | Questions and answers |
 
-To learn more about Next.js, take a look at the following resources:
+Events: use ISO dates with timezone, e.g. `"2027-01-23T10:00:00+05:30"`. Because the site is static,
+rebuild after an event ends (or schedule a daily rebuild in CI) to move it into "Past events".
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/                 layout (navbar, footer, fonts, SEO) and the home page
+  components/
+    ui/                reusable building blocks: Section, Container, Button, Tag, Avatar, Logo, SocialLinks
+    sections/          one component per landing page section
+  config/
+    sections.ts        order and on/off switch for each section
+    features.ts        feature flags for Newsletter, Blog, Member Portal
+  content/             JSON content (the "CMS")
+  features/            planned add-ons (newsletter signup is stubbed here)
+  lib/content.ts       the only place that reads content. Swap to a CMS here
+  types/content.ts     content types shared by JSON and any future CMS
+```
 
-## Deploy on Vercel
+## Brand
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Dark theme. Colors are defined once as Tailwind theme tokens in `src/app/globals.css`
+(Google Blue `#4285F4`, Red `#EA4335`, Yellow `#FBBC04`, Green `#34A853` on a near-black base).
+Change `--color-bg`, `--color-surface` and `--color-card` there to adjust the darkness.
+Typography is Google Sans via `next/font`. Replace the placeholder bracket mark in
+`src/components/ui/Logo.tsx` with the official chapter logo from your GDG on Campus brand kit.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adding features later
+
+- **Newsletter**: set `features.newsletter = true` in `src/config/features.ts` and point
+  `NewsletterSignup`'s `action` at your provider (Buttondown, Mailchimp, Google Form, Firebase).
+- **Blog**: add `src/app/blog/page.tsx` and `src/app/blog/[slug]/page.tsx`, keep posts in
+  `src/content/blog/`, add a `getPosts()` to `lib/content.ts`, then set `features.blog = true`
+  (the nav link appears automatically).
+- **Member Portal**: add routes under `src/app/portal/`, add auth (Firebase Auth / NextAuth),
+  remove `output: "export"` from `next.config.ts` and deploy to a Node host. Set `features.memberPortal = true`.
+- **Headless CMS**: change the function bodies in `src/lib/content.ts` to fetch from the CMS and
+  return the same types. Components stay untouched.
+- **New section**: create `src/components/sections/MySection.tsx` using `<Section>`, then add it to
+  `src/config/sections.ts`.
+
+## Deploying to GitHub Pages
+
+Build with `npm run build` and publish the `out/` folder (e.g. with the
+`actions/upload-pages-artifact` + `actions/deploy-pages` workflow). If the site is served from a
+sub-path (`username.github.io/repo`), set `basePath: "/repo"` in `next.config.ts`.
