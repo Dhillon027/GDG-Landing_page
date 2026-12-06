@@ -59,54 +59,6 @@ export const effectsScript = `(function(){
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  /* Pointer ripple: soft Google-coloured ripples bloom along the pointer path, expand and fade.
-     Nothing is drawn (and no animation loop runs) while the pointer is still. */
-  var cv=document.querySelector('.page-bg-ripple');
-  if(cv&&!reduce&&cv.getContext){
-    var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,1.5),W=0,H=0;
-    var COLORS=[[66,133,244],[234,67,53],[251,188,4],[52,168,83]];
-    var drops=[],ci=0,lastX=null,lastY=null,lastT=0,running=false;
-    var size=function(){W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
-    size();addEventListener('resize',size);
-    var spawn=function(x,y,speed){
-      var c=COLORS[ci++%4];
-      drops.push({x:x,y:y,c:c,t:performance.now(),life:1700+Math.random()*500,r0:30+Math.min(speed,2)*25,grow:180+Math.min(speed,2)*90});
-      if(drops.length>90)drops.shift();
-    };
-    var frame=function(now){
-      ctx.clearRect(0,0,W,H);
-      var light=d.getAttribute('data-mode')==='light';
-      ctx.globalCompositeOperation=light?'source-over':'lighter';
-      for(var k=drops.length-1;k>=0;k--){
-        var p=drops[k],t=(now-p.t)/p.life;
-        if(t>=1){drops.splice(k,1);continue}
-        var e=1-Math.pow(1-t,3);                 /* ease-out expansion */
-        var r=p.r0+p.grow*e;
-        var a=Math.pow(1-t,2)*(light?0.13:0.3);  /* fade as it spreads */
-        var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
-        var rgb=p.c[0]+','+p.c[1]+','+p.c[2];
-        g.addColorStop(0,'rgba('+rgb+','+a+')');
-        g.addColorStop(0.55,'rgba('+rgb+','+(a*0.45)+')');
-        g.addColorStop(1,'rgba('+rgb+',0)');
-        ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.2832);ctx.fill();
-        /* faint ripple ring */
-        ctx.strokeStyle='rgba('+rgb+','+(a*(light?1.2:0.6))+')';ctx.lineWidth=1.2;
-        ctx.beginPath();ctx.arc(p.x,p.y,r*0.82,0,6.2832);ctx.stroke();
-      }
-      if(drops.length){requestAnimationFrame(frame)}else{running=false;ctx.clearRect(0,0,W,H)}
-    };
-    addEventListener('pointermove',function(ev){
-      var x=ev.clientX,y=ev.clientY,now=performance.now();
-      if(lastX===null){lastX=x;lastY=y;lastT=now;return}
-      var dx=x-lastX,dy=y-lastY,dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<30)return;                          /* spacing between ripples */
-      var speed=dist/Math.max(now-lastT,8);       /* px per ms */
-      spawn(x,y,speed);lastX=x;lastY=y;lastT=now;
-      if(!running){running=true;requestAnimationFrame(frame)}
-    },{passive:true});
-    document.documentElement.addEventListener('pointerleave',function(){lastX=null});
-  }
-
   if(reduce||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
 
 

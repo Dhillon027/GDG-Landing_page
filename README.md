@@ -126,8 +126,12 @@ Typography is Google Sans via `next/font`. Replace the placeholder bracket mark 
   - `data-reveal` (`""`, `"left"`, `"right"`, `"zoom"`) fades an element in when it scrolls into view;
     `data-stagger` on a parent staggers its revealed children.
   - `data-spotlight` adds a cursor-following glow; `data-tilt="6"` adds a 3D tilt (max degrees).
-  - Hero: word-by-word headline entrance, floating glows that drift toward the cursor, parallax on scroll.
+  - Hero: word-by-word headline entrance, floating logo, parallax on scroll.
   - A Google-colored scroll progress bar sits at the top of the page.
+  - Background "fluid distortion": a small WebGL2 fluid simulation (`src/lib/fluid-script.ts`).
+    Moving the pointer stirs Google-coloured dye that swirls and fades out; nothing runs while the
+    pointer is still. Tune it with the constants at the top of that file (`CURL`, `DYE_DISSIPATION`,
+    `SPLAT_RADIUS`, ...).
 - Everything respects `prefers-reduced-motion`, and the page stays fully readable without JavaScript.
 
 ## Adding features later

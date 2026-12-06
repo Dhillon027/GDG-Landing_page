@@ -4,6 +4,7 @@ import site from "@/content/site.json";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { effectsScript, themeInitScript } from "@/lib/client-scripts";
+import { fluidScript } from "@/lib/fluid-script";
 import { Effects } from "@/components/Effects";
 import "./globals.css";
 
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-screen flex-col">
         <div aria-hidden="true" className="scroll-progress" />
-        {/* Site-wide background: faint pattern + colour ripples drawn where the pointer moves */}
+        {/* Site-wide background: faint pattern + fluid colour simulation stirred by the pointer */}
         <div aria-hidden="true" className="page-bg">
           <div className="page-bg-pattern" />
           <canvas className="page-bg-ripple" />
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        {staticPreview ? <script id="gdg-effects" dangerouslySetInnerHTML={{ __html: effectsScript }} /> : <Effects />}
+        {staticPreview ? <script id="gdg-effects" dangerouslySetInnerHTML={{ __html: effectsScript + "\n" + fluidScript }} /> : <Effects />}
       </body>
     </html>
   );
