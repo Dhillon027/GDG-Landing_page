@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   output: "export",
   images: { unoptimized: true },
   trailingSlash: true,
+  // Don't let `next dev` write AGENTS.md into the repo (it blocked `git pull` on other machines)
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   turbopack: {
     rules: {
       "*.css": {
