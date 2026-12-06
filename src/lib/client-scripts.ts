@@ -59,15 +59,27 @@ export const effectsScript = `(function(){
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+  /* Page background colour: appears where the pointer moves and follows it, fades when it rests */
+  if(!reduce){
+    var raf=0,lx=50,ly=40,idle=0;
+    var move=function(e){
+      lx=e.clientX/innerWidth*100; ly=e.clientY/innerHeight*100;
+      d.classList.add('pointer-active');
+      clearTimeout(idle); idle=setTimeout(function(){d.classList.remove('pointer-active')},1800);
+      if(raf)return;
+      raf=requestAnimationFrame(function(){raf=0;
+        var x=lx.toFixed(1)+'%',y=ly.toFixed(1)+'%';
+        d.style.setProperty('--px',x);d.style.setProperty('--py',y);
+        d.style.setProperty('--qx',x);d.style.setProperty('--qy',y);
+      });
+    };
+    addEventListener('pointermove',move,{passive:true});
+    addEventListener('pointerdown',move,{passive:true});
+    document.documentElement.addEventListener('pointerleave',function(){d.classList.remove('pointer-active')});
+  }
+
   if(reduce||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
 
-  /* Page background glows follow the pointer (smoothed in CSS via @property transitions) */
-  var raf=0,lx=50,ly=30;
-  addEventListener('pointermove',function(e){
-    lx=e.clientX/innerWidth*100; ly=e.clientY/innerHeight*100;
-    if(raf)return;
-    raf=requestAnimationFrame(function(){raf=0;d.style.setProperty('--px',lx.toFixed(1)+'%');d.style.setProperty('--py',ly.toFixed(1)+'%')});
-  },{passive:true});
 
   /* Cursor spotlight */
   document.querySelectorAll('[data-spotlight]').forEach(function(el){
