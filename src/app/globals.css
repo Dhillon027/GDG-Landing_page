@@ -13,12 +13,14 @@
   --color-yellow-tint: rgb(251 188 4 / 0.14);
   --color-green-tint: rgb(52 168 83 / 0.14);
 
-  --color-bg: #07080c;
-  --color-surface: #0d0f15;
-  --color-card: #12151d;
-  --color-ink: #f1f3f4;
-  --color-ink-soft: #9aa0a6;
-  --color-line: rgb(255 255 255 / 0.09);
+  /* Theme-aware tokens: values come from the dark/light blocks below */
+  --color-bg: var(--t-bg);
+  --color-surface: var(--t-surface);
+  --color-card: var(--t-card);
+  --color-ink: var(--t-ink);
+  --color-ink-soft: var(--t-ink-soft);
+  --color-line: var(--t-line);
+  --color-overlay: var(--t-overlay);
 
   --font-sans: var(--font-google-sans), "Google Sans", "Product Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -37,10 +39,46 @@
   to { background-position: 200% center; }
 }
 
+/* Dark is the default theme; light is set with <html data-mode="light"> */
+:root {
+  --t-bg: #07080c;
+  --t-surface: #0d0f15;
+  --t-card: #12151d;
+  --t-ink: #f1f3f4;
+  --t-ink-soft: #9aa0a6;
+  --t-line: rgb(255 255 255 / 0.09);
+  --t-overlay: #ffffff;
+  --t-grid-dot: rgb(255 255 255 / 0.07);
+  --t-card-shadow: none;
+  --t-blob-opacity: 1;
+  color-scheme: dark;
+}
+
+:root[data-mode="light"] {
+  --t-bg: #ffffff;
+  --t-surface: #f6f8fc;
+  --t-card: #ffffff;
+  --t-ink: #202124;
+  --t-ink-soft: #5f6368;
+  --t-line: rgb(32 33 36 / 0.1);
+  --t-overlay: #202124;
+  --t-grid-dot: rgb(32 33 36 / 0.09);
+  --t-card-shadow: 0 1px 2px rgb(60 64 67 / 0.08), 0 8px 24px -8px rgb(60 64 67 / 0.15);
+  --t-blob-opacity: 0.55;
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  color-scheme: dark;
+}
+
+/* Smooth color change when switching themes */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease !important;
 }
 
 body {
@@ -51,7 +89,7 @@ body {
 
 /* Faint dotted grid used behind sections */
 .bg-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(var(--t-grid-dot) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -69,6 +107,7 @@ body {
 .glow-card {
   position: relative;
   isolation: isolate;
+  box-shadow: var(--t-card-shadow);
 }
 .glow-card::before {
   content: "";
@@ -82,10 +121,7 @@ body {
 }
 .glow-card:hover::before { opacity: 0.9; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+
 
 /* FAQ accordion marker */
 details > summary { list-style: none; }
@@ -94,4 +130,94 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 @keyframes marquee {
   to { transform: translateX(-50%); }
+}
+
+/* ---------- Motion ---------- */
+
+.hero-blob { opacity: var(--t-blob-opacity); }
+
+/* Scroll reveal: hidden only when JS is running, so content never disappears without it */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="left"] { transform: translateX(-36px); }
+.js [data-reveal="right"] { transform: translateX(36px); }
+.js [data-reveal="zoom"] { transform: scale(0.92); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Pointer spotlight that follows the cursor across cards */
+[data-spotlight] { position: relative; }
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 22%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-spotlight]:hover::after { opacity: 1; }
+
+/* 3D tilt (driven by --rx/--ry from the effects script) */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+/* Scroll progress bar + navbar + hero parallax, using CSS scroll-driven animations where supported */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+  .hero-parallax { animation: parallax linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  .hero-fade { animation: hero-fade linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+}
+
+@keyframes grow-x { to { transform: scaleX(1); } }
+@keyframes parallax { to { transform: translateY(30vh) scale(1.15); } }
+@keyframes hero-fade { to { opacity: 0.15; transform: translateY(-60px) scale(0.97); } }
+
+/* Navbar gets a shadow once the page scrolls */
+.js header.is-scrolled { box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35); }
+
+/* Hero word-by-word entrance */
+.hero-word { display: inline-block; }
+.hero-in,
+.hero-word {
+  animation: word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.5em) rotate(4deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Gentle bob for the hero logo */
+.bob { animation: bob 6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+
+/* Theme toggle icon swap */
+.theme-toggle .icon-sun { display: none; }
+:root[data-mode="light"] .theme-toggle .icon-sun { display: block; }
+:root[data-mode="light"] .theme-toggle .icon-moon { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  [data-tilt] { transform: none; }
+  .scroll-progress { display: none; }
 }

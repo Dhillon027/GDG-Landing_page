@@ -18,10 +18,10 @@ export async function Faq() {
         />
       ) : (
         <div className={`grid gap-10 ${site.email ? "lg:grid-cols-[2fr_1fr]" : ""}`}>
-          <div className="divide-y divide-line overflow-hidden rounded-3xl bg-card ring-1 ring-line">
+          <div data-reveal className="divide-y divide-line overflow-hidden rounded-3xl bg-card ring-1 ring-line">
             {items.map((f) => (
               <details key={f.question} className="group">
-                <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-medium transition-colors hover:bg-white/[0.03] group-open:text-google-blue">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-medium transition-colors hover:bg-overlay/[0.03] group-open:text-google-blue">
                   {f.question}
                   <MdAdd aria-hidden="true" className="faq-icon shrink-0 text-2xl text-google-blue transition-transform" />
                 </summary>
@@ -30,7 +30,7 @@ export async function Faq() {
             ))}
           </div>
           {site.email && (
-            <aside className="relative h-fit overflow-hidden rounded-3xl bg-blue-tint p-6 ring-1 ring-google-blue/30">
+            <aside data-reveal="right" className="relative h-fit overflow-hidden rounded-3xl bg-blue-tint p-6 ring-1 ring-google-blue/30">
               <h3 className="text-lg font-medium">Still have questions?</h3>
               <p className="mt-2 text-ink-soft">Drop us an email and someone from the team will get back to you.</p>
               <a href={`mailto:${site.email}`} className="mt-4 inline-block font-medium text-google-blue hover:underline">

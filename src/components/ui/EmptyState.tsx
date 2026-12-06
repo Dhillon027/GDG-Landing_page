@@ -16,7 +16,7 @@ interface EmptyStateProps {
 export function EmptyState({ icon, title, message, file, color = "blue", action }: EmptyStateProps) {
   const c = brand[color];
   return (
-    <div className="bg-grid relative overflow-hidden rounded-3xl border border-dashed border-white/15 bg-card/60 px-6 py-14 text-center sm:py-20">
+    <div data-reveal="zoom" data-spotlight style={{ "--glow": c.hex } as React.CSSProperties} className="bg-grid relative overflow-hidden rounded-3xl border border-dashed border-overlay/15 bg-card/60 px-6 py-14 text-center sm:py-20">
       <div aria-hidden="true" className={`absolute left-1/2 top-0 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${c.bg} opacity-20`} />
       <div className="relative">
         <span className={`mx-auto flex size-14 items-center justify-center rounded-2xl text-2xl ring-1 ring-line ${c.tint} ${c.text}`}>

@@ -20,14 +20,16 @@ export async function Projects() {
           color="red"
         />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2">
-          {items.map((p) => {
+        <div data-stagger="120" className="grid gap-5 sm:grid-cols-2">
+          {items.map((p, i) => {
             const c = brand[p.color];
             return (
+              <div key={p.id} data-reveal={i % 2 ? "right" : "left"}>
               <article
-                key={p.id}
+                data-tilt="4"
+                data-spotlight
                 style={{ "--glow": c.hex } as React.CSSProperties}
-                className="glow-card flex flex-col overflow-hidden rounded-3xl bg-card transition-transform duration-300 hover:-translate-y-1"
+                className="glow-card flex h-full flex-col overflow-hidden rounded-3xl bg-card"
               >
                 {p.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -61,6 +63,7 @@ export async function Projects() {
                   </div>
                 </div>
               </article>
+              </div>
             );
           })}
         </div>

@@ -4,6 +4,7 @@ import { features, featureNavLinks } from "@/config/features";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export async function Navbar() {
   const site = await getSite();
@@ -13,7 +14,7 @@ export async function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl transition-shadow duration-300">
       <Container className="flex h-16 items-center justify-between gap-6">
         <a href="#top" aria-label={`${site.shortName} home`}>
           <Logo shortName={site.shortName} university={site.university} />
@@ -21,18 +22,21 @@ export async function Navbar() {
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-full px-4 py-2 text-sm text-ink-soft transition-colors hover:bg-white/5 hover:text-ink">
+            <a key={l.href} href={l.href} className="rounded-full px-4 py-2 text-sm text-ink-soft transition-colors hover:bg-overlay/5 hover:text-ink">
               {l.label}
             </a>
           ))}
+          <ThemeToggle className="ml-2" />
           <Button href={site.hero.primaryCta.href} size="sm" className="ml-2">
             Join us
           </Button>
         </nav>
 
         {/* Mobile menu: native <details>, works without JavaScript */}
-        <details className="group md:hidden">
-          <summary aria-label="Open menu" className="flex size-11 cursor-pointer items-center justify-center rounded-full text-2xl text-ink hover:bg-white/5">
+        <div className="flex items-center gap-1 md:hidden">
+        <ThemeToggle />
+        <details className="group">
+          <summary aria-label="Open menu" className="flex size-11 cursor-pointer items-center justify-center rounded-full text-2xl text-ink hover:bg-overlay/5">
             <MdMenu className="group-open:hidden" aria-hidden="true" />
             <MdClose className="hidden group-open:block" aria-hidden="true" />
           </summary>
@@ -51,6 +55,7 @@ export async function Navbar() {
             </Button>
           </nav>
         </details>
+        </div>
       </Container>
     </header>
   );

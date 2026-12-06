@@ -58,6 +58,19 @@ Change `--color-bg`, `--color-surface` and `--color-card` there to adjust the da
 Typography is Google Sans via `next/font`. Replace the placeholder bracket mark in
 `src/components/ui/Logo.tsx` with the official chapter logo from your GDG on Campus brand kit.
 
+## Theme and animations
+
+- **Dark / light mode**: the sun/moon button in the navbar switches themes and remembers the choice
+  (localStorage). Dark is the default. Both palettes are the `--t-*` variables at the top of
+  `src/app/globals.css`.
+- **Motion** (all vanilla JS in `src/lib/client-scripts.ts`, no extra libraries):
+  - `data-reveal` (`""`, `"left"`, `"right"`, `"zoom"`) fades an element in when it scrolls into view;
+    `data-stagger` on a parent staggers its revealed children.
+  - `data-spotlight` adds a cursor-following glow; `data-tilt="6"` adds a 3D tilt (max degrees).
+  - Hero: word-by-word headline entrance, floating glows that drift toward the cursor, parallax on scroll.
+  - A Google-colored scroll progress bar sits at the top of the page.
+- Everything respects `prefers-reduced-motion`, and the page stays fully readable without JavaScript.
+
 ## Adding features later
 
 - **Newsletter**: set `features.newsletter = true` in `src/config/features.ts` and point

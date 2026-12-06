@@ -3,6 +3,7 @@ import { Google_Sans } from "next/font/google";
 import site from "@/content/site.json";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
+import { effectsScript, themeInitScript } from "@/lib/client-scripts";
 import "./globals.css";
 
 const googleSans = Google_Sans({
@@ -22,13 +23,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080c",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#07080c" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${googleSans.variable} bg-bg`}>
+    <html lang="en" data-mode="dark" className={`${googleSans.variable} bg-bg`} suppressHydrationWarning>
+      <head>
+        <script id="gdg-theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
+        <div aria-hidden="true" className="scroll-progress" />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:shadow">
           Skip to content
         </a>
@@ -37,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <script id="gdg-effects" dangerouslySetInnerHTML={{ __html: effectsScript }} />
       </body>
     </html>
   );

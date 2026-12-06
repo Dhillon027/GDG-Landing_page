@@ -27,12 +27,12 @@ export async function Team() {
             .filter((g) => g.members.length > 0)
             .map((g) => (
               <div key={g.name}>
-                <h3 className="mb-8 text-center text-sm font-medium text-ink-soft">{g.name}</h3>
-                <ul className="flex flex-wrap justify-center gap-x-6 gap-y-12">
+                <h3 data-reveal className="mb-8 text-center text-sm font-medium text-ink-soft">{g.name}</h3>
+                <ul data-stagger="70" className="flex flex-wrap justify-center gap-x-6 gap-y-12">
                   {g.members.map((m) => {
                     const color = brandCycle[n++ % brandCycle.length];
                     return (
-                      <li key={m.id} className="group flex w-40 flex-col items-center text-center sm:w-48">
+                      <li key={m.id} data-reveal="zoom" className="group flex w-40 flex-col items-center text-center sm:w-48">
                         <div
                           className="rounded-full p-1 transition-shadow duration-300"
                           style={{ background: `linear-gradient(135deg, ${brand[color].hex}, transparent)`, boxShadow: `0 0 0 0 ${brand[color].hex}` }}

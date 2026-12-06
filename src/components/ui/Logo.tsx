@@ -20,7 +20,7 @@ export function Logo({ shortName, university }: { shortName: string; university:
     <span className="flex items-center gap-3">
       <LogoMark />
       <span className="flex flex-col leading-tight">
-        <span className="text-[15px] font-medium text-ink">Google Developer Groups</span>
+        <span className="whitespace-nowrap text-sm font-medium text-ink sm:text-[15px]">Google Developer Groups</span>
         <span className="text-xs text-ink-soft">
           <span className="text-google-blue">On Campus</span>
           {university && <span className="hidden sm:inline"> · {university}</span>}

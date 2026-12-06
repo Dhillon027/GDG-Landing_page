@@ -11,11 +11,13 @@ export function EventCard({ event, color, past = false }: { event: EventItem; co
 
   return (
     <article
+      data-tilt="4"
+      data-spotlight
       style={{ "--glow": past ? "#5f6368" : c.hex } as React.CSSProperties}
-      className="glow-card flex h-full flex-col rounded-3xl bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
+      className="glow-card flex h-full flex-col rounded-3xl bg-card p-6"
     >
       <div className="flex items-start gap-4">
-        <div className={`flex w-16 shrink-0 flex-col items-center rounded-2xl py-2 ${past ? "bg-white/5 text-ink-soft" : `${c.tint} ${c.text}`}`}>
+        <div className={`flex w-16 shrink-0 flex-col items-center rounded-2xl py-2 ${past ? "bg-overlay/5 text-ink-soft" : `${c.tint} ${c.text}`}`}>
           <span className="text-2xl font-medium leading-none">{d.day}</span>
           <span className="mt-1 text-xs uppercase tracking-wider">{d.month}</span>
         </div>

@@ -37,7 +37,7 @@ export function SocialLinks({ links, size = "md" }: { links: SocialLink[]; size?
               target="_blank"
               rel="noopener noreferrer"
               aria-label={l.label ?? l.platform}
-              className={`flex items-center justify-center rounded-full bg-white/5 text-ink-soft ring-1 ring-line transition-colors hover:bg-blue-tint hover:text-google-blue hover:ring-google-blue/50 ${box}`}
+              className={`flex items-center justify-center rounded-full bg-overlay/5 text-ink-soft ring-1 ring-line transition-colors hover:bg-blue-tint hover:text-google-blue hover:ring-google-blue/50 ${box}`}
             >
               <Icon aria-hidden="true" />
             </a>

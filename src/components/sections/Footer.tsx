@@ -15,10 +15,10 @@ export async function Footer() {
       {/* Closing call to action */}
       <Container className="relative py-20 text-center sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-64 max-w-3xl rounded-full bg-gradient-to-r from-google-blue via-google-red to-google-green opacity-20 blur-[100px]" />
-        <h2 className="relative text-4xl font-medium tracking-tight text-balance sm:text-6xl">
+        <h2 data-reveal="zoom" className="relative text-4xl font-medium tracking-tight text-balance sm:text-6xl">
           Ready to <span className="text-brand-gradient">build with us?</span>
         </h2>
-        <div className="relative mt-8 flex justify-center">
+        <div data-reveal className="relative mt-8 flex justify-center">
           <Button href={site.hero.primaryCta.href}>{site.hero.primaryCta.label}</Button>
         </div>
       </Container>

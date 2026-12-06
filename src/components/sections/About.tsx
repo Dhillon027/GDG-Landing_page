@@ -27,21 +27,24 @@ export async function About() {
           color="blue"
         />
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {about.pillars.map((p) => {
             const Icon = icons[p.icon] ?? MdOutlineSchool;
             const c = brand[p.color];
             return (
-              <li
-                key={p.title}
+              <li key={p.title} data-reveal>
+              <div
+                data-tilt
+                data-spotlight
                 style={{ "--glow": c.hex } as React.CSSProperties}
-                className="glow-card rounded-3xl bg-card p-7 transition-transform duration-300 hover:-translate-y-1"
+                className="glow-card h-full rounded-3xl bg-card p-7"
               >
                 <span className={`mb-6 flex size-12 items-center justify-center rounded-2xl text-2xl ${c.tint} ${c.text}`}>
                   <Icon aria-hidden="true" />
                 </span>
                 <h3 className="text-xl font-medium">{p.title}</h3>
                 <p className="mt-2 text-ink-soft">{p.description}</p>
+              </div>
               </li>
             );
           })}
