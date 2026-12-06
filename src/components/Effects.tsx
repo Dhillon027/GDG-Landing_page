@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { effectsScript } from "@/lib/client-scripts";
-import { fluidScript } from "@/lib/fluid-script";
 
 /**
  * Starts the page effects (theme toggle, scroll reveal, tilt, spotlight) once React has
@@ -11,7 +10,6 @@ import { fluidScript } from "@/lib/fluid-script";
 export function Effects() {
   useEffect(() => {
     new Function(effectsScript)();
-    new Function(fluidScript)();
   }, []);
   return null;
 }

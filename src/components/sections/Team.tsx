@@ -32,7 +32,8 @@ export async function Team() {
                   {g.members.map((m) => {
                     const color = brandCycle[n++ % brandCycle.length];
                     return (
-                      <li key={m.id} data-reveal="zoom" className="group flex w-40 flex-col items-center text-center sm:w-48">
+                      <li key={m.id} data-reveal="zoom" className="w-44 sm:w-52">
+                      <div data-tilt="8" data-spotlight style={{ "--glow": brand[color].hex } as React.CSSProperties} className="glow-card group flex h-full flex-col items-center rounded-3xl bg-card px-4 py-6 text-center">
                         <div
                           className="rounded-full p-1 transition-shadow duration-300"
                           style={{ background: `linear-gradient(135deg, ${brand[color].hex}, transparent)`, boxShadow: `0 0 0 0 ${brand[color].hex}` }}
@@ -48,6 +49,7 @@ export async function Team() {
                             <SocialLinks links={m.socials.map((s) => ({ ...s, label: s.label ?? `${m.name} on ${s.platform}` }))} size="sm" />
                           </div>
                         )}
+                      </div>
                       </li>
                     );
                   })}

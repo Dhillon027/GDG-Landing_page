@@ -61,6 +61,18 @@ export const effectsScript = `(function(){
 
   if(reduce||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
 
+  /* Soft page spotlight follows the pointer */
+  var spot=document.querySelector('.page-bg-spotlight');
+  if(spot){
+    var sraf=0,sx=0,sy=0;
+    addEventListener('pointermove',function(e){
+      sx=e.clientX;sy=e.clientY;d.classList.add('spot-on');
+      if(sraf)return;
+      sraf=requestAnimationFrame(function(){sraf=0;spot.style.setProperty('--sx',sx+'px');spot.style.setProperty('--sy',sy+'px')});
+    },{passive:true});
+    d.addEventListener('pointerleave',function(){d.classList.remove('spot-on')});
+  }
+
 
   /* Cursor spotlight */
   document.querySelectorAll('[data-spotlight]').forEach(function(el){
