@@ -37,8 +37,8 @@ export async function Projects() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.image} alt="" className="aspect-[16/7] w-full object-cover" loading="lazy" />
                 ) : (
-                  <div aria-hidden="true" className={`bg-grid relative flex aspect-[16/7] items-end overflow-hidden p-6 ${c.tint}`}>
-                    <div className={`absolute -right-10 -top-10 size-48 rounded-full blur-3xl opacity-50 ${c.bg}`} />
+                  <div aria-hidden="true" style={{ backgroundColor: `color-mix(in srgb, ${c.hex} 6%, transparent)` }} className="bg-grid relative flex aspect-[16/7] items-end overflow-hidden border-b border-line p-6">
+                    <div className={`absolute -right-10 -top-10 size-48 rounded-full blur-3xl opacity-20 ${c.bg}`} />
                     <span className={`relative font-mono text-2xl font-medium ${c.text}`}>{`<${p.title.replace(/\s+/g, "")} />`}</span>
                   </div>
                 )}

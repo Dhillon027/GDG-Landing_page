@@ -118,15 +118,23 @@ body {
   position: relative;
   isolation: isolate;
   box-shadow: var(--t-card-shadow);
+  /* very faint tint from the top-left corner only */
+  background-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--glow, #4285f4) 7%, transparent), transparent 55%);
 }
+/* Thin gradient border (ring only, the card body stays neutral) */
 .glow-card::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: -1;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, var(--glow, #4285f4), transparent 45%, transparent 60%, var(--glow, #4285f4));
-  opacity: 0.25;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--glow, #4285f4), transparent 40%, transparent 65%, var(--glow, #4285f4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.35;
   transition: opacity 0.3s;
 }
 .glow-card:hover::before { opacity: 0.9; }
@@ -165,7 +173,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 22%, transparent), transparent 60%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 12%, transparent), transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -191,7 +199,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 [data-tilt][data-spotlight]::after {
   background:
     radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.14), transparent 55%),
-    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 25%, transparent), transparent 60%);
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 12%, transparent), transparent 60%);
 }
 
 /* Scroll progress bar + navbar + hero parallax, using CSS scroll-driven animations where supported */
