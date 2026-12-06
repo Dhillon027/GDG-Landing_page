@@ -15,13 +15,9 @@ export async function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden border-b border-line">
-      {/* Glowing brand blobs + dotted grid */}
+      {/* Dotted grid (colour comes only from the pointer ripple) */}
       <div aria-hidden="true" className="hero-parallax pointer-events-none absolute inset-0">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-        <div data-follow="60" className="animate-float hero-blob absolute -left-32 top-10 size-[28rem] rounded-full bg-google-blue/30 blur-[120px]" />
-        <div data-follow="-80" className="animate-float-slow hero-blob absolute -right-24 top-0 size-[24rem] rounded-full bg-google-red/25 blur-[120px]" />
-        <div data-follow="50" className="animate-float-slow hero-blob absolute bottom-0 left-1/4 size-[22rem] rounded-full bg-google-green/20 blur-[120px]" />
-        <div data-follow="-40" className="animate-float hero-blob absolute bottom-10 right-1/4 size-[18rem] rounded-full bg-google-yellow/20 blur-[120px]" />
       </div>
 
       <Container className="hero-fade relative flex flex-col items-center py-20 text-center sm:py-28 lg:py-36">

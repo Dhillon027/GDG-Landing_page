@@ -53,7 +53,7 @@
   --t-blob-opacity: 0.5;
   --t-pattern: rgb(255 255 255 / 0.05);
   --t-pattern-line: rgb(255 255 255 / 0.025);
-  --t-glow-opacity: 1;
+  --t-glow-opacity: 0.9;
   color-scheme: dark;
 }
 
@@ -70,7 +70,7 @@
   --t-blob-opacity: 0.35;
   --t-pattern: rgb(32 33 36 / 0.07);
   --t-pattern-line: rgb(32 33 36 / 0.035);
-  --t-glow-opacity: 0.6;
+  --t-glow-opacity: 0.75;
   color-scheme: light;
 }
 
@@ -140,7 +140,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 /* ---------- Motion ---------- */
 
-.hero-blob { opacity: var(--t-blob-opacity); }
 
 /* Scroll reveal: hidden only when JS is running, so content never disappears without it */
 .js [data-reveal] {
@@ -230,18 +229,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 /* ---------- Site-wide background ---------- */
 
-/* Pointer position (set by the effects script). Registered so the glows can ease after it:
-   --px/--py follow quickly, --qx/--qy trail behind for a comet-like effect. */
-@property --px { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-@property --py { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
-@property --qx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-@property --qy { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
-:root {
-  transition:
-    --px 0.35s ease-out, --py 0.35s ease-out,
-    --qx 1.6s cubic-bezier(0.2, 0.7, 0.2, 1), --qy 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
 .page-bg {
   position: fixed;
   inset: 0;
@@ -263,23 +250,13 @@ details[open] .faq-icon { transform: rotate(45deg); }
   mask-image: radial-gradient(ellipse 120% 90% at 50% 40%, black 40%, transparent 100%);
 }
 
-/* Colour glows: hidden until the pointer moves, then a cluster of brand colours follows it.
-   Blue/yellow track the pointer closely; red/green trail behind. Fades out when the pointer rests. */
-.page-bg-glow {
+/* Canvas for the pointer ripple trail (drawn by the effects script, empty until the pointer moves) */
+.page-bg-ripple {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  filter: blur(30px);
-  transition: opacity 1.2s ease;
-  background:
-    radial-gradient(20vmax circle at var(--px) var(--py), rgb(66 133 244 / 0.55), transparent 65%),
-    radial-gradient(14vmax circle at calc(var(--px) + 4%) calc(var(--py) + 5%), rgb(251 188 4 / 0.4), transparent 65%),
-    radial-gradient(18vmax circle at calc(var(--qx) - 3%) calc(var(--qy) - 4%), rgb(234 67 53 / 0.45), transparent 65%),
-    radial-gradient(18vmax circle at calc(var(--qx) + 2%) calc(var(--qy) + 6%), rgb(52 168 83 / 0.42), transparent 65%);
-}
-:root.pointer-active .page-bg-glow {
+  width: 100%;
+  height: 100%;
   opacity: var(--t-glow-opacity);
-  transition-duration: 0.4s;
 }
 
 /* Soft halo behind the hero logo (no box) */
