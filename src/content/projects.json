@@ -4,53 +4,46 @@
   "items": [
     {
       "id": "campus-connect",
-      "title": "Campus Connect",
+      "title": "Project name",
       "color": "blue",
-      "description": "A Flutter app that brings timetables, notices and club events into one place for every student.",
+      "description": "A short description of the project will appear here.",
       "tags": [
-        "Flutter",
-        "Firebase"
+        "Tech"
       ],
-      "repoUrl": "https://github.com/",
-      "liveUrl": "https://example.com/",
+      "repoUrl": "#projects",
       "sample": true
     },
     {
       "id": "eco-track",
-      "title": "EcoTrack",
+      "title": "Project name",
       "color": "green",
-      "description": "Solution Challenge entry that helps hostels track and reduce food waste using simple ML forecasts.",
+      "description": "A short description of the project will appear here.",
       "tags": [
-        "TensorFlow",
-        "Android",
-        "SDG 12"
+        "Tech"
       ],
-      "repoUrl": "https://github.com/",
+      "repoUrl": "#projects",
       "sample": true
     },
     {
       "id": "study-buddy",
-      "title": "Study Buddy AI",
+      "title": "Project name",
       "color": "red",
-      "description": "A Gemini-powered assistant that turns lecture notes into flashcards and practice quizzes.",
+      "description": "A short description of the project will appear here.",
       "tags": [
-        "Gemini API",
-        "Next.js"
+        "Tech"
       ],
-      "repoUrl": "https://github.com/",
-      "liveUrl": "https://example.com/",
+      "repoUrl": "#projects",
       "sample": true
     },
     {
       "id": "lost-and-found",
-      "title": "Lost & Found",
+      "title": "Project name",
       "color": "yellow",
-      "description": "A campus lost-and-found board with image matching and instant notifications.",
+      "description": "A short description of the project will appear here.",
       "tags": [
-        "Cloud Run",
-        "Vision AI"
+        "Tech"
       ],
-      "repoUrl": "https://github.com/",
+      "repoUrl": "#projects",
       "sample": true
     }
   ]
