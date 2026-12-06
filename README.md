@@ -13,7 +13,7 @@ npm run dev      # http://localhost:3000
 npm run build    # static site in ./out (host on GitHub Pages, Firebase, Netlify, Vercel)
 ```
 
-## Editing content (no code changes needed)
+## Editing content (no code changes needed )
 
 The site ships with empty content: every section shows a "coming soon" state until you fill it in.
 Sample files showing the exact format are in `content-examples/` (copy entries from there).
