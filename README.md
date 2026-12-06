@@ -7,7 +7,66 @@ Sections: Hero, About / What We Do, Events (Upcoming & Past), Projects, Team, FA
 
 ## Quick start
 
+You need **Node.js 20.9 or newer** (the LTS version is best) and **Git**.
+
+### Windows (PowerShell)
+
+1. Install Node.js and Git (skip any you already have), then close and reopen PowerShell:
+
+   ```powershell
+   winget install OpenJS.NodeJS.LTS
+   winget install Git.Git
+   ```
+
+   No `winget`? Download the installers from https://nodejs.org and https://git-scm.com instead.
+
+2. Check they work:
+
+   ```powershell
+   node -v
+   npm -v
+   git --version
+   ```
+
+3. Get the code and install dependencies:
+
+   ```powershell
+   git clone https://github.com/Dhillon027/GDG-Landing_page.git
+   cd GDG-Landing_page
+   npm install
+   ```
+
+4. Start the dev server, then open http://localhost:3000 in your browser (press `Ctrl + C` to stop):
+
+   ```powershell
+   npm run dev
+   ```
+
+5. Build the production site (outputs static files to the `out` folder) and preview it locally:
+
+   ```powershell
+   npm run build
+   npx serve out
+   ```
+
+**Troubleshooting on Windows**
+
+- *"running scripts is disabled on this system"*: PowerShell is blocking `npm.ps1`. Run this once, then retry:
+
+  ```powershell
+  Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+  ```
+
+  (Or use Command Prompt / `cmd` instead of PowerShell; the same commands work there.)
+- *"'node' is not recognized"*: close and reopen the terminal after installing Node.js.
+- *Port 3000 already in use*: run `npm run dev -- -p 3001` and open http://localhost:3001.
+- If `npm install` fails part-way, delete the `node_modules` folder (`Remove-Item -Recurse -Force node_modules`) and run `npm install` again.
+
+### macOS / Linux
+
 ```bash
+git clone https://github.com/Dhillon027/GDG-Landing_page.git
+cd GDG-Landing_page
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # static site in ./out (host on GitHub Pages, Firebase, Netlify, Vercel)
