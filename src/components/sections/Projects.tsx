@@ -4,6 +4,7 @@ import { getProjects } from "@/lib/content";
 import { Section } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SampleBadge } from "@/components/ui/SampleBadge";
 import { brand } from "@/components/ui/colors";
 
 export async function Projects() {
@@ -31,6 +32,7 @@ export async function Projects() {
                 style={{ "--glow": c.hex } as React.CSSProperties}
                 className="glow-card flex h-full flex-col overflow-hidden rounded-3xl bg-card"
               >
+                {p.sample && <SampleBadge className="absolute right-4 top-4 z-10" />}
                 {p.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.image} alt="" className="aspect-[16/7] w-full object-cover" loading="lazy" />

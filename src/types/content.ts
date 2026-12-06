@@ -58,7 +58,7 @@ export interface AboutContent {
   title: string;
   subtitle: string;
   intro: string;
-  pillars: { title: string; description: string; icon: string; color: BrandColor }[];
+  pillars: { title: string; description: string; icon: string; color: BrandColor; sample?: boolean }[];
 }
 
 export interface EventItem {
@@ -74,6 +74,8 @@ export interface EventItem {
   recapUrl?: string;
   image?: string;
   tags?: string[];
+  /** Placeholder entry: shows a "Sample" label. Remove when you add real content. */
+  sample?: boolean;
 }
 
 export interface EventsContent {
@@ -91,6 +93,7 @@ export interface ProjectItem {
   repoUrl?: string;
   liveUrl?: string;
   image?: string;
+  sample?: boolean;
 }
 
 export interface ProjectsContent {
@@ -105,6 +108,7 @@ export interface TeamMember {
   role: string;
   photo?: string; // path under /public, e.g. "/team/jane.jpg"
   socials?: SocialLink[];
+  sample?: boolean;
 }
 
 export interface TeamGroup {
@@ -121,5 +125,5 @@ export interface TeamContent {
 export interface FaqContent {
   title: string;
   subtitle: string;
-  items: { question: string; answer: string }[];
+  items: { question: string; answer: string; sample?: boolean }[];
 }

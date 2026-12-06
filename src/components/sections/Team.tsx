@@ -3,6 +3,7 @@ import { getTeam } from "@/lib/content";
 import { Section } from "@/components/ui/Section";
 import { Avatar } from "@/components/ui/Avatar";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SampleBadge } from "@/components/ui/SampleBadge";
 import { SocialLinks } from "@/components/ui/SocialIcon";
 import { brand, brandCycle } from "@/components/ui/colors";
 
@@ -34,6 +35,7 @@ export async function Team() {
                     return (
                       <li key={m.id} data-reveal="zoom" className="w-44 sm:w-52">
                       <div data-tilt="14" data-spotlight style={{ "--glow": brand[color].hex } as React.CSSProperties} className="glow-card group flex h-full flex-col items-center rounded-3xl bg-card px-4 py-6 text-center">
+                        {m.sample && <SampleBadge className="absolute right-3 top-3 z-10" />}
                         <div
                           className="rounded-full p-1 transition-shadow duration-300"
                           style={{ background: `linear-gradient(135deg, ${brand[color].hex}, transparent)`, boxShadow: `0 0 0 0 ${brand[color].hex}` }}

@@ -2,6 +2,7 @@ import { MdAdd, MdOutlineHelpOutline } from "react-icons/md";
 import { getFaq, getSite } from "@/lib/content";
 import { Section } from "@/components/ui/Section";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SampleBadge } from "@/components/ui/SampleBadge";
 
 export async function Faq() {
   const [{ title, subtitle, items }, site] = await Promise.all([getFaq(), getSite()]);
@@ -22,7 +23,10 @@ export async function Faq() {
             {items.map((f) => (
               <details key={f.question} className="group">
                 <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-medium transition-colors hover:bg-overlay/[0.03] group-open:text-google-blue">
-                  {f.question}
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {f.question}
+                    {f.sample && <SampleBadge />}
+                  </span>
                   <MdAdd aria-hidden="true" className="faq-icon shrink-0 text-2xl text-google-blue transition-transform" />
                 </summary>
                 <p className="px-6 pb-6 text-ink-soft">{f.answer}</p>

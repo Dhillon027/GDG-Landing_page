@@ -74,9 +74,10 @@ npm run build    # static site in ./out (host on GitHub Pages, Firebase, Netlify
 
 ## Editing content (no code changes needed )
 
-The site ships with empty content: every section shows a "coming soon" state until you fill it in.
-Sample files showing the exact format are in `content-examples/` (copy entries from there).
-While running `npm run dev`, each empty section also tells you which file to edit.
+The site currently ships with **sample entries** (events, projects, team, FAQ, about pillars), each marked
+`"sample": true` in its JSON so it shows a yellow **Sample** label. Replace them with real entries (and drop
+the `sample` flag). If a section's list is empty, it shows a "coming soon" state instead.
+Clean copies of the format are in `content-examples/`.
 
 All text lives in `src/content/*.json`:
 
@@ -125,13 +126,12 @@ Typography is Google Sans via `next/font`. Replace the placeholder bracket mark 
 - **Motion** (all vanilla JS in `src/lib/client-scripts.ts`, no extra libraries):
   - `data-reveal` (`""`, `"left"`, `"right"`, `"zoom"`) fades an element in when it scrolls into view;
     `data-stagger` on a parent staggers its revealed children.
-  - `data-spotlight` adds a cursor-following glow; `data-tilt="6"` adds a 3D tilt (max degrees).
+  - `data-spotlight` adds a cursor-following glow inside an element.
   - Hero: word-by-word headline entrance, floating logo, parallax on scroll.
   - A Google-colored scroll progress bar sits at the top of the page.
-  - Background "fluid distortion": a small WebGL2 fluid simulation (`src/lib/fluid-script.ts`).
-    Moving the pointer stirs Google-coloured dye that swirls and fades out; nothing runs while the
-    pointer is still. Tune it with the constants at the top of that file (`CURL`, `DYE_DISSIPATION`,
-    `SPLAT_RADIUS`, ...).
+  - Soft spotlight: a subtle radial glow follows the pointer across the page (`.page-bg-spotlight`).
+  - Cards with `data-tilt="N"` tilt up to N degrees toward the cursor, lift, show a glare and a coloured
+    shadow, and spring back on leave.
 - Everything respects `prefers-reduced-motion`, and the page stays fully readable without JavaScript.
 
 ## Adding features later

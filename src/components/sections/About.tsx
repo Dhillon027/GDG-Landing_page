@@ -3,6 +3,7 @@ import { MdOutlineBuild, MdOutlineGroups, MdOutlineInfo, MdOutlineSchool, MdOutl
 import { getAbout } from "@/lib/content";
 import { Section } from "@/components/ui/Section";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SampleBadge } from "@/components/ui/SampleBadge";
 import { brand } from "@/components/ui/colors";
 
 const icons: Record<string, IconType> = {
@@ -39,6 +40,7 @@ export async function About() {
                 style={{ "--glow": c.hex } as React.CSSProperties}
                 className="glow-card h-full rounded-3xl bg-card p-7"
               >
+                {p.sample && <SampleBadge className="absolute right-4 top-4 z-10" />}
                 <span className={`mb-6 flex size-12 items-center justify-center rounded-2xl text-2xl ${c.tint} ${c.text}`}>
                   <Icon aria-hidden="true" />
                 </span>

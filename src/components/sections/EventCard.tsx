@@ -3,6 +3,7 @@ import type { BrandColor, EventItem } from "@/types/content";
 import { formatEventDate } from "@/lib/format";
 import { brand } from "@/components/ui/colors";
 import { Tag } from "@/components/ui/Tag";
+import { SampleBadge } from "@/components/ui/SampleBadge";
 
 export function EventCard({ event, color, past = false }: { event: EventItem; color: BrandColor; past?: boolean }) {
   const d = formatEventDate(event.date);
@@ -16,12 +17,13 @@ export function EventCard({ event, color, past = false }: { event: EventItem; co
       style={{ "--glow": past ? "#5f6368" : c.hex } as React.CSSProperties}
       className="glow-card flex h-full flex-col rounded-3xl bg-card p-6"
     >
+      {event.sample && <SampleBadge className="absolute right-4 top-4 z-10" />}
       <div className="flex items-start gap-4">
         <div className={`flex w-16 shrink-0 flex-col items-center rounded-2xl py-2 ${past ? "bg-overlay/5 text-ink-soft" : `${c.tint} ${c.text}`}`}>
           <span className="text-2xl font-medium leading-none">{d.day}</span>
           <span className="mt-1 text-xs uppercase tracking-wider">{d.month}</span>
         </div>
-        <div className="min-w-0">
+        <div className={`min-w-0 ${event.sample ? "pr-16" : ""}`}>
           <p className={`text-xs font-medium ${past ? "text-ink-soft" : c.text}`}>
             {event.type} · {event.mode}
           </p>

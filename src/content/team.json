@@ -1,5 +1,147 @@
 {
   "title": "Meet the team",
-  "subtitle": "",
-  "groups": []
+  "subtitle": "The people who make it happen",
+  "groups": [
+    {
+      "name": "Organizer",
+      "members": [
+        {
+          "id": "organizer",
+          "name": "Aarav Sharma",
+          "role": "GDGoC Organizer",
+          "socials": [
+            {
+              "platform": "linkedin",
+              "url": "https://linkedin.com/"
+            },
+            {
+              "platform": "github",
+              "url": "https://github.com/"
+            }
+          ],
+          "sample": true
+        }
+      ]
+    },
+    {
+      "name": "Core Team",
+      "members": [
+        {
+          "id": "tech-lead",
+          "name": "Priya Nair",
+          "role": "Technical Lead",
+          "socials": [
+            {
+              "platform": "linkedin",
+              "url": "https://linkedin.com/"
+            },
+            {
+              "platform": "github",
+              "url": "https://github.com/"
+            }
+          ],
+          "sample": true
+        },
+        {
+          "id": "web-lead",
+          "name": "Rohan Mehta",
+          "role": "Web Lead",
+          "socials": [
+            {
+              "platform": "linkedin",
+              "url": "https://linkedin.com/"
+            },
+            {
+              "platform": "github",
+              "url": "https://github.com/"
+            }
+          ],
+          "sample": true
+        },
+        {
+          "id": "ai-lead",
+          "name": "Sara Khan",
+          "role": "AI/ML Lead",
+          "socials": [
+            {
+              "platform": "linkedin",
+              "url": "https://linkedin.com/"
+            }
+          ],
+          "sample": true
+        },
+        {
+          "id": "android-lead",
+          "name": "Kabir Singh",
+          "role": "Android Lead",
+          "socials": [
+            {
+              "platform": "github",
+              "url": "https://github.com/"
+            }
+          ],
+          "sample": true
+        },
+        {
+          "id": "cloud-lead",
+          "name": "Ananya Iyer",
+          "role": "Cloud Lead",
+          "socials": [
+            {
+              "platform": "linkedin",
+              "url": "https://linkedin.com/"
+            }
+          ],
+          "sample": true
+        },
+        {
+          "id": "design-lead",
+          "name": "Dev Patel",
+          "role": "Design Lead",
+          "socials": [
+            {
+              "platform": "instagram",
+              "url": "https://instagram.com/"
+            }
+          ],
+          "sample": true
+        },
+        {
+          "id": "events-lead",
+          "name": "Meera Joshi",
+          "role": "Events Lead",
+          "socials": [
+            {
+              "platform": "linkedin",
+              "url": "https://linkedin.com/"
+            }
+          ],
+          "sample": true
+        },
+        {
+          "id": "outreach-lead",
+          "name": "Arjun Reddy",
+          "role": "Outreach Lead",
+          "socials": [
+            {
+              "platform": "x",
+              "url": "https://x.com/"
+            }
+          ],
+          "sample": true
+        }
+      ]
+    },
+    {
+      "name": "Faculty Advisor",
+      "members": [
+        {
+          "id": "faculty-advisor",
+          "name": "Dr. Neha Verma",
+          "role": "Faculty Advisor, CSE",
+          "sample": true
+        }
+      ]
+    }
+  ]
 }
