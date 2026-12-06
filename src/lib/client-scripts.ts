@@ -1,6 +1,5 @@
 /**
- * Small vanilla-JS enhancements, inlined into the page by app/layout.tsx.
- * Kept framework-free so they run before React and work on a plain static export.
+ * Small vanilla-JS enhancements. Kept framework-free so they also work in a plain static preview.
  * Everything degrades gracefully: without JS the page is fully readable (dark theme, no animations).
  */
 
@@ -13,8 +12,16 @@ export const themeInitScript = `(function(){
   d.setAttribute('data-mode', m==='light'?'light':'dark');
 })();`;
 
-/** Runs at the end of <body>: theme toggle, scroll reveal, spotlight, tilt, navbar state. */
+/**
+ * Theme toggle, scroll reveal, spotlight, tilt and navbar state.
+ *
+ * In the Next.js app this runs from <Effects /> inside useEffect, i.e. only AFTER React has
+ * hydrated, so the classes and styles it adds never cause hydration mismatches.
+ * Kept as a plain JS string so the same code can be inlined into a static HTML preview.
+ */
 export const effectsScript = `(function(){
+  if(window.__gdgEffects)return;window.__gdgEffects=true;
+
   var d=document.documentElement;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,13 +31,10 @@ export const effectsScript = `(function(){
       var next=d.getAttribute('data-mode')==='light'?'dark':'light';
       d.classList.add('theme-transition');
       d.setAttribute('data-mode',next);
-      try{localStorage.setItem('${THEME_STORAGE_KEY}',next)}catch(e){}
-      document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-label','Switch to '+(next==='light'?'dark':'light')+' mode')});
+      try{localStorage.setItem('gdgoc-mode',next)}catch(e){}
       setTimeout(function(){d.classList.remove('theme-transition')},450);
     });
   });
-  var cur=d.getAttribute('data-mode');
-  document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-label','Switch to '+(cur==='light'?'dark':'light')+' mode')});
 
   /* Scroll reveal with automatic stagger inside [data-stagger] groups */
   document.querySelectorAll('[data-stagger]').forEach(function(g){

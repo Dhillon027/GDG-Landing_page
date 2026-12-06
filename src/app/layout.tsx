@@ -4,13 +4,19 @@ import site from "@/content/site.json";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { effectsScript, themeInitScript } from "@/lib/client-scripts";
+import { Effects } from "@/components/Effects";
 import "./globals.css";
 
 const googleSans = Google_Sans({
   variable: "--font-google-sans",
   subsets: ["latin"],
   display: "swap",
+  // next/font has no fallback metrics for Google Sans; skip the adjusted fallback (silences a build warning)
+  adjustFontFallback: false,
 });
+
+// Set STATIC_PREVIEW=1 to build a JS-free single-file preview: effects run from an inline script instead of React.
+const staticPreview = process.env.STATIC_PREVIEW === "1";
 
 export const metadata: Metadata = {
   title: `${site.shortName} | ${site.chapterName}`,
@@ -45,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <script id="gdg-effects" dangerouslySetInnerHTML={{ __html: effectsScript }} />
+        {staticPreview ? <script id="gdg-effects" dangerouslySetInnerHTML={{ __html: effectsScript }} /> : <Effects />}
       </body>
     </html>
   );
