@@ -83,16 +83,22 @@ export const effectsScript = `(function(){
     });
   });
 
-  /* 3D tilt */
+  /* 3D tilt: card follows the cursor, lifts, and casts a shadow away from the light */
   document.querySelectorAll('[data-tilt]').forEach(function(el){
-    var max=parseFloat(el.getAttribute('data-tilt')||'6');
+    var max=parseFloat(el.getAttribute('data-tilt')||'10');
+    el.addEventListener('pointerenter',function(){el.classList.add('is-tilting')});
     el.addEventListener('pointermove',function(e){
       var r=el.getBoundingClientRect();
       var px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
       el.style.setProperty('--ry',(px*max*2).toFixed(2)+'deg');
       el.style.setProperty('--rx',(-py*max*2).toFixed(2)+'deg');
+      el.style.setProperty('--shx',(-px*30).toFixed(1)+'px');
+      el.style.setProperty('--shy',(16-py*30).toFixed(1)+'px');
     });
-    el.addEventListener('pointerleave',function(){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+    el.addEventListener('pointerleave',function(){
+      el.classList.remove('is-tilting');
+      el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');
+    });
   });
 
 })();`;

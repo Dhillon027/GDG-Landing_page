@@ -11,7 +11,7 @@ export function EventCard({ event, color, past = false }: { event: EventItem; co
 
   return (
     <article
-      data-tilt="4"
+      data-tilt="10"
       data-spotlight
       style={{ "--glow": past ? "#5f6368" : c.hex } as React.CSSProperties}
       className="glow-card flex h-full flex-col rounded-3xl bg-card p-6"

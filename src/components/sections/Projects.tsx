@@ -26,7 +26,7 @@ export async function Projects() {
             return (
               <div key={p.id} data-reveal={i % 2 ? "right" : "left"}>
               <article
-                data-tilt="4"
+                data-tilt="7"
                 data-spotlight
                 style={{ "--glow": c.hex } as React.CSSProperties}
                 className="glow-card flex h-full flex-col overflow-hidden rounded-3xl bg-card"

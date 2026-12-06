@@ -171,11 +171,27 @@ details[open] .faq-icon { transform: rotate(45deg); }
 }
 [data-spotlight]:hover::after { opacity: 1; }
 
-/* 3D tilt (driven by --rx/--ry from the effects script) */
+/* 3D tilt (driven by --rx/--ry/--shx/--shy from the effects script).
+   On hover the card lifts, scales up slightly and casts a coloured shadow that moves opposite the tilt;
+   on leave it springs back. */
 [data-tilt] {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s ease-out;
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1));
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.25), box-shadow 0.6s ease;
   will-change: transform;
+}
+[data-tilt].is-tilting {
+  --ts: 1.035;
+  transition: transform 0.12s ease-out, box-shadow 0.3s ease;
+  box-shadow:
+    var(--shx, 0px) var(--shy, 16px) 40px -12px color-mix(in srgb, var(--glow, #4285f4) 45%, transparent),
+    0 24px 48px -24px rgb(0 0 0 / 0.5);
+  z-index: 2;
+}
+/* Glare: a bright sheen that tracks the cursor across tilting cards */
+[data-tilt][data-spotlight]::after {
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.14), transparent 55%),
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 25%, transparent), transparent 60%);
 }
 
 /* Scroll progress bar + navbar + hero parallax, using CSS scroll-driven animations where supported */

@@ -34,7 +34,7 @@ export async function About() {
             return (
               <li key={p.title} data-reveal>
               <div
-                data-tilt
+                data-tilt="12"
                 data-spotlight
                 style={{ "--glow": c.hex } as React.CSSProperties}
                 className="glow-card h-full rounded-3xl bg-card p-7"
