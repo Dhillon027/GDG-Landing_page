@@ -25,11 +25,7 @@ export function EmptyState({ icon, title, message, file, color = "blue", action 
         <h3 className="mt-5 text-xl font-medium">{title}</h3>
         <p className="mx-auto mt-2 max-w-md text-ink-soft">{message}</p>
         {action && <div className="mt-6">{action}</div>}
-        {process.env.NODE_ENV === "development" && (
-          <p className="mt-6 font-mono text-xs text-ink-soft/70">
-            Add content in <span className={c.text}>{file}</span>
-          </p>
-        )}
+        {process.env.NODE_ENV === "development" &&      }
       </div>
     </div>
   );
