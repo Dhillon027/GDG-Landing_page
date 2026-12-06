@@ -1,4 +1,4 @@
-# GDG on Campus: Chapter Landing Page
+# GDG on Campus: Chapter Landing Page 
 
 A fast, responsive, mobile-first landing page for a Google Developer Groups on Campus chapter.
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS v4**, exported as static files.
