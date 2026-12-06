@@ -11,7 +11,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-bg">
+    <footer className="relative overflow-hidden border-t border-line">
       {/* Closing call to action */}
       <Container className="relative py-20 text-center sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-64 max-w-3xl rounded-full bg-gradient-to-r from-google-blue via-google-red to-google-green opacity-20 blur-[100px]" />
@@ -30,7 +30,7 @@ export async function Footer() {
         <span className="flex-1 bg-google-green" />
       </div>
 
-      <div className="bg-surface">
+      <div className="bg-surface/60 backdrop-blur-sm">
         <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <Logo shortName={site.shortName} university={site.university} />

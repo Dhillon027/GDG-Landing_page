@@ -61,6 +61,14 @@ export const effectsScript = `(function(){
 
   if(reduce||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
 
+  /* Page background glows follow the pointer (smoothed in CSS via @property transitions) */
+  var raf=0,lx=50,ly=30;
+  addEventListener('pointermove',function(e){
+    lx=e.clientX/innerWidth*100; ly=e.clientY/innerHeight*100;
+    if(raf)return;
+    raf=requestAnimationFrame(function(){raf=0;d.style.setProperty('--px',lx.toFixed(1)+'%');d.style.setProperty('--py',ly.toFixed(1)+'%')});
+  },{passive:true});
+
   /* Cursor spotlight */
   document.querySelectorAll('[data-spotlight]').forEach(function(el){
     el.addEventListener('pointermove',function(e){

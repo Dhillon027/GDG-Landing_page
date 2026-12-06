@@ -51,6 +51,9 @@
   --t-grid-dot: rgb(255 255 255 / 0.07);
   --t-card-shadow: none;
   --t-blob-opacity: 1;
+  --t-pattern: rgb(255 255 255 / 0.05);
+  --t-pattern-line: rgb(255 255 255 / 0.025);
+  --t-glow-opacity: 0.7;
   color-scheme: dark;
 }
 
@@ -65,6 +68,9 @@
   --t-grid-dot: rgb(32 33 36 / 0.09);
   --t-card-shadow: 0 1px 2px rgb(60 64 67 / 0.08), 0 8px 24px -8px rgb(60 64 67 / 0.15);
   --t-blob-opacity: 0.55;
+  --t-pattern: rgb(32 33 36 / 0.07);
+  --t-pattern-line: rgb(32 33 36 / 0.035);
+  --t-glow-opacity: 0.45;
   color-scheme: light;
 }
 
@@ -82,7 +88,7 @@ html.theme-transition *::after {
 }
 
 body {
-  @apply bg-bg text-ink font-sans antialiased;
+  @apply text-ink font-sans antialiased;
 }
 
 ::selection { background: rgb(66 133 244 / 0.4); }
@@ -221,3 +227,62 @@ details[open] .faq-icon { transform: rotate(45deg); }
   [data-tilt] { transform: none; }
   .scroll-progress { display: none; }
 }
+
+/* ---------- Site-wide background ---------- */
+
+/* Pointer position (set by the effects script); registered so it can animate smoothly */
+@property --px { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --py { syntax: "<percentage>"; inherits: true; initial-value: 30%; }
+:root { transition: --px 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), --py 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Very light pattern: small dots plus a faint large grid, fading toward the edges */
+.page-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(var(--t-pattern) 1px, transparent 1.2px),
+    linear-gradient(var(--t-pattern-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--t-pattern-line) 1px, transparent 1px);
+  background-size: 22px 22px, 110px 110px, 110px 110px;
+  background-position: 0 0, -1px -1px, -1px -1px;
+  mask-image: radial-gradient(ellipse 120% 90% at 50% 40%, black 40%, transparent 100%);
+}
+
+/* Colour glows: one follows the pointer closely, the others trail it from offset positions */
+.page-bg-glow {
+  position: absolute;
+  inset: -10%;
+  opacity: var(--t-glow-opacity);
+  filter: blur(40px);
+  background:
+    radial-gradient(28vmax circle at var(--px) var(--py), rgb(66 133 244 / 0.45), transparent 60%),
+    radial-gradient(22vmax circle at calc(100% - var(--px)) calc(var(--py) + 20%), rgb(234 67 53 / 0.32), transparent 60%),
+    radial-gradient(24vmax circle at calc(var(--px) * 0.6 + 10%) calc(100% - var(--py)), rgb(52 168 83 / 0.3), transparent 60%),
+    radial-gradient(20vmax circle at calc(90% - var(--px) * 0.5) calc(var(--py) * 0.5 + 5%), rgb(251 188 4 / 0.28), transparent 60%);
+  animation: glow-drift 24s ease-in-out infinite alternate;
+}
+@keyframes glow-drift {
+  from { transform: translate(-3%, -2%) rotate(0deg); }
+  to { transform: translate(3%, 2%) rotate(6deg); }
+}
+
+/* Soft halo behind the hero logo (no box) */
+.logo-halo {
+  background:
+    radial-gradient(circle at 35% 40%, rgb(234 67 53 / 0.35), transparent 55%),
+    radial-gradient(circle at 30% 65%, rgb(66 133 244 / 0.4), transparent 55%),
+    radial-gradient(circle at 68% 38%, rgb(52 168 83 / 0.35), transparent 55%),
+    radial-gradient(circle at 70% 66%, rgb(251 188 4 / 0.35), transparent 55%);
+  filter: blur(36px);
+  opacity: var(--t-blob-opacity);
+  animation: halo-pulse 6s ease-in-out infinite;
+}
+@keyframes halo-pulse { 50% { scale: 1.12; } }

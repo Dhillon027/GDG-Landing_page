@@ -43,6 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-screen flex-col">
         <div aria-hidden="true" className="scroll-progress" />
+        {/* Site-wide background: faint pattern + colour glows that follow the pointer */}
+        <div aria-hidden="true" className="page-bg">
+          <div className="page-bg-pattern" />
+          <div className="page-bg-glow" />
+        </div>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:shadow">
           Skip to content
         </a>

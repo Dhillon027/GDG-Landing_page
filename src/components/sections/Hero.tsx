@@ -25,12 +25,11 @@ export async function Hero() {
       </div>
 
       <Container className="hero-fade relative flex flex-col items-center py-20 text-center sm:py-28 lg:py-36">
+        {/* Logo sits directly on the background, with a soft multi-color halo */}
         <div className="hero-in relative mb-10" style={{ "--d": "0ms" } as React.CSSProperties}>
-          <div className="bob">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 rounded-[2rem] bg-gradient-to-br from-google-blue via-google-red to-google-green opacity-60 blur-2xl" />
-          <div className="rounded-[2rem] bg-card/80 p-6 ring-1 ring-overlay/15 backdrop-blur">
-            <LogoMark className="h-14 w-auto sm:h-16" />
-          </div>
+          <div aria-hidden="true" className="logo-halo pointer-events-none absolute left-1/2 top-1/2 size-56 -translate-x-1/2 -translate-y-1/2 sm:size-72" />
+          <div className="bob relative">
+            <LogoMark className="h-20 w-auto drop-shadow-[0_8px_30px_rgb(66_133_244/0.35)] sm:h-24" />
           </div>
         </div>
 

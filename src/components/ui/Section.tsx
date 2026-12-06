@@ -16,7 +16,7 @@ export function Section({ id, eyebrow, title, description, tone = "base", childr
   return (
     <section
       id={id}
-      className={`relative py-20 sm:py-28 ${tone === "raised" ? "border-y border-line bg-surface" : "bg-bg"}`}
+      className={`relative py-20 sm:py-28 ${tone === "raised" ? "border-y border-line bg-surface/45" : "bg-transparent"}`}
     >
       <Container>
         {(eyebrow || title) && (
